@@ -1,0 +1,260 @@
+= SpringBoot+SQLite example application
+[[_overview]]
+== Overview
+A simple SpringBoot application that provides API to 2018 World Cup database.
+=== Version information
+[%hardbreaks]
+__Version__ : 1.0
+=== Contact information
+[%hardbreaks]
+__Contact__ : Andrey Tyukavkin
+=== License information
+[%hardbreaks]
+__License__ : Apache License Version 2.0
+__License URL__ : https://www.apache.org/licenses/LICENSE-2.0
+__Terms of service__ : null
+=== URI scheme
+[%hardbreaks]
+__Host__ : localhost:2018
+__BasePath__ : /
+=== Tags
+* monitor-controller : Inspect monitoring data
+* team-controller : Football teams operations
+
+[[_paths]]
+== Paths
+
+[[_getteamsusingget]]
+=== List of available teams
+....
+GET /football/teams
+....
+
+
+==== Responses
+
+[options="header", cols=".^2a,.^14a,.^4a"]
+|===
+|HTTP Code|Description|Schema
+|**200**|OK|< <<_team,Team>> > array
+|**401**|Unauthorized|No Content
+|**403**|Forbidden|No Content
+|**404**|Not Found|No Content
+|===
+
+
+==== Produces
+
+* `application/json`
+
+
+==== Tags
+
+* team-controller
+
+
+[[_searchteamusingget]]
+=== Search team by title
+....
+GET /football/teams/search
+....
+
+
+==== Parameters
+
+[options="header", cols=".^2a,.^3a,.^9a,.^4a"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**teamTitle** +
+__required__|teamTitle|string
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2a,.^14a,.^4a"]
+|===
+|HTTP Code|Description|Schema
+|**200**|OK|<<_team,Team>>
+|**401**|Unauthorized|No Content
+|**403**|Forbidden|No Content
+|**404**|Not Found|No Content
+|===
+
+
+==== Produces
+
+* `application/json`
+
+
+==== Tags
+
+* team-controller
+
+
+[[_getteambyidusingget]]
+=== Search team by ID
+....
+GET /football/teams/{id}
+....
+
+
+==== Parameters
+
+[options="header", cols=".^2a,.^3a,.^9a,.^4a"]
+|===
+|Type|Name|Description|Schema
+|**Path**|**id** +
+__required__|id|integer (int32)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2a,.^14a,.^4a"]
+|===
+|HTTP Code|Description|Schema
+|**200**|OK|<<_team,Team>>
+|**401**|Unauthorized|No Content
+|**403**|Forbidden|No Content
+|**404**|Not Found|No Content
+|===
+
+
+==== Produces
+
+* `application/json`
+
+
+==== Tags
+
+* team-controller
+
+
+[[_versionusingget]]
+=== Version
+....
+GET /football/version
+....
+
+
+==== Responses
+
+[options="header", cols=".^2a,.^14a,.^4a"]
+|===
+|HTTP Code|Description|Schema
+|**200**|OK|string
+|**401**|Unauthorized|No Content
+|**403**|Forbidden|No Content
+|**404**|Not Found|No Content
+|===
+
+
+==== Produces
+
+* `\*/*`
+
+
+==== Tags
+
+* team-controller
+
+
+[[_getmonitoringdatausingget]]
+=== Print or download monitoring data
+....
+GET /monitoring/data
+....
+
+
+==== Parameters
+
+[options="header", cols=".^2a,.^3a,.^9a,.^4a"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**format** +
+__optional__|format|string
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2a,.^14a,.^4a"]
+|===
+|HTTP Code|Description|Schema
+|**200**|OK|< <<_monitordata,MonitorData>> > array
+|**401**|Unauthorized|No Content
+|**403**|Forbidden|No Content
+|**404**|Not Found|No Content
+|===
+
+
+==== Produces
+
+* `application/json`
+
+
+==== Tags
+
+* monitor-controller
+
+
+
+
+[[_definitions]]
+== Definitions
+
+[[_monitordata]]
+=== MonitorData
+
+[options="header", cols=".^3a,.^4a"]
+|===
+|Name|Schema
+|**id** +
+__optional__|integer (int32)
+|**memoryUsedHeap** +
+__optional__|number (double)
+|**memoryUsedNonHeap** +
+__optional__|number (double)
+|**processCpu** +
+__optional__|number (double)
+|**requestsPerMinute** +
+__optional__|number (double)
+|**systemCpu** +
+__optional__|number (double)
+|**threadsDaemon** +
+__optional__|integer (int32)
+|**threadsLive** +
+__optional__|integer (int32)
+|**timestamp** +
+__optional__|string (date-time)
+|===
+
+
+[[_team]]
+=== Team
+
+[options="header", cols=".^3a,.^4a"]
+|===
+|Name|Schema
+|**club** +
+__optional__|boolean
+|**countryId** +
+__optional__|integer (int32)
+|**createdAt** +
+__optional__|string (date-time)
+|**id** +
+__optional__|integer (int32)
+|**key** +
+__optional__|string
+|**national** +
+__optional__|string
+|**title** +
+__optional__|string
+|**updatedAt** +
+__optional__|string (date-time)
+|===
+
+
+
+
